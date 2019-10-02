@@ -114,9 +114,9 @@ En esta etapa, la data de salida del microprocesador será enviada a través del
 
 Entramado 100 us – 28 ms 36 ms.
 
-Posición: 6 bits (64 posiciones disponibles) - Azul
-Sonar: 9 bits (18000 us/58us/cm =310 cm) – (Verde)
-Lidar:  Rojo: 12 bits (max resolución ADC) – (Rojo)
+* Posición: 6 bits (64 posiciones disponibles) - Azul
+* Sonar: 9 bits (18000 us/58us/cm =310 cm) – (Verde)
+* Lidar:  Rojo: 12 bits (max resolución ADC) – (Rojo)
 
 
 7.	PC (Interfaz):
