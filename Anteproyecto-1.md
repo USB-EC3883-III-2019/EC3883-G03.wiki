@@ -1,1 +1,3 @@
-Welcome to the EC3883-G03 wiki!
+Por:
+
+Esaú Gil 08-10436. Romer Mena 12- 10254.
