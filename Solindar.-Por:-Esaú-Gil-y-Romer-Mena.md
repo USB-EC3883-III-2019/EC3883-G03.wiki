@@ -44,6 +44,9 @@ A continuación, una imagen del circuito de adquisición completo:
 
 Las salidas del circuito de adquisición, encargado de adquirir la data de los sensores y acondicionarla para su manejo a través del Demoque128, van conectadas a la entrada de nuestro microcontrolador para ser procesadas. La correspondiente al canal analógico, es decir, la del Lidar, luego de ser adquirida, pasa a través del conversor analógico digital para luego ser enviada a través del puerto serial mediante un protocolo de comunicación a la computadora, para luego ser procesada a través de la aplicación SOLINDAR realizada con Processing. 
 
+![Demoqe128](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/IMG_20191101_130556567.jpg)
+
+
 Para el caso del sensor digital, el ultrasonido, la señal que arroja consiste en un pulso cuyo ancho va a variar según la distancia que esté midiendo. En esta ocasión, se tomó el valor de dicha señal tras pasar por el divisor de voltaje. Para poder adquirir el valor del ancho del pulso se implementó en el Demoqe128 la función Capture, ésta permite obtener directamente el valor del ancho del pulso, adicionalmente, en el archivo.h Revisar genera un número por el cual se va a multiplicar el valor que arroja la función capture y el resultado será el que dividiremos entre 58, lo que permitirá obtener el valor en cm de la distancia medida a través del ultrasonido. Importante recordar que la señal de Trigger del ultrasonido también fue enviada desde el Demoqe128.
 
 Para el funcionamiento del motor se enviaron un conjunto de valores en binarios cuya función era la de encender y apagar las bobinas del motor de paso e indicarle hacia qué lado debía girar.
