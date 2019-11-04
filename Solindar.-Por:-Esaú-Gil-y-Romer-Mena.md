@@ -115,7 +115,7 @@ Debido a lo anterior, la función correspondiente al Solindar toma en cuenta sei
 * Si la posición del Lidar es menor a 10 cm y la del sonar es menor a 80 cm, entonces la posición del Solindar será la del Sonar.
 * Si la posición del Lidar es menor a 80 cm y la del sonar es mayor a 80 cm, entonces la posición del Solindar será la del Lidar.
 * Si la posición del Lidar es mayor a 80 cm y la del sonar es mayor a 80 cm, entonces la posición del Solindar será el promedio de ambas.
-* Si la diferencia entre las medidas del Sonar y el Lidar es menor a 5 entonces la medida del Solindar será el promedio de ambas.
+* Si el modulo de la diferencia entre las medidas del Sonar y el Lidar es menor a 5 entonces la medida del Solindar será el promedio de ambas.
 * Si no está en ninguna de las anteriores, entonces la medida a tomar en cuenta por el Solindar será la del Sonar, con esto lo que garantizamos es que en toda condición que se requiera que el Solindar muestre alguna data que esté dentro de nuestros parámetros de diseño, se muestre una información en pantalla.
 
 En el siguiente enlace, pueden encontrar el código correspondiente a la aplicación del Solindar desarrollada en Processig:
