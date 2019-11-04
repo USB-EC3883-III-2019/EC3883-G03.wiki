@@ -27,11 +27,17 @@ Es importante mencionar que nuestro ultrasonido necesita una señal de Trigger p
 Motor de paso:
 
 Este motor de paso funciona con un Vcc de 5V, adicionalmente, recibe 4 señales digitales envidadas desde el Demoqe128 a través de los puertos PTD4, PTD5, PTD6, PTD7, que tienen como función indicar los movimientos que debe realizar, si tiene que girar a la derecha o a la izquierda y también, si será el movimiento de 1 paso en 1 paso o de medio paso. 
-Analógicos:
+
+![Motor de paso](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Anteproyecto%201/Im%C3%A1genes/Motor%20de%20paso.JPG)
+
+### Analógicos:
 
 Infrarrojo SHARP GP2Y0A21YK:
 
 Este sensor analógico funciona con una alimentación Vcc de 5V, y su señal de salida va al circuito de acondicionamiento, para luego pasar a la entrada del Demoqe128 a través del puerto PTA2.
+
+![Infrarrojo SHARP GP2Y0A21YK](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Anteproyecto%201/Im%C3%A1genes/Infrarrojo%20Sharp%20GP2D12.JPG)
+
 
 Demoqe 128:
 
