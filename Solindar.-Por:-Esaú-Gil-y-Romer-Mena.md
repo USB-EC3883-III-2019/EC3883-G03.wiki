@@ -91,7 +91,7 @@ Una vez comienza a recibir datos la aplicación, a través del puerto serial, ve
 
 Tras la recepción de datos, se realizan una serie de operaciones lógicas: shifts (<< o >>), and (&) y or (|) y de operaciones matemáticas de multiplicación o división por una constante para escalar de manera correcta la data adquirida, que permiten separar y agrupar el conjunto de datos correspondientes a cada elemento, bien sean los sensores o el motor de paso, lo que se corresponde con el desentramado.
 
-La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Solindar. Adicionalmente, se va a almacenar en un archivo de texto que va a guardar la posición del motor de paso y las coordenadas de los puntos donde ambos sensores detecten objetos.
+La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Solindar. Adicionalmente, se va a almacenar en un archivo de texto llamado log.txt que va a guardar la posición del motor de paso y las coordenadas de los puntos donde ambos sensores detecten objetos.
 
 A continuación, una foto de la interfaz:
 
@@ -101,7 +101,7 @@ En lo que respecta al funcionamiento de la interfaz, esta actualiza los puntos e
 
 Por otro lado, en la pantalla del Solindar se muestran 3 puntos, uno correspondiente al Sonar (color azul), otro al Lidar (color rojo), y el último, correspondiente al Solindar (color fucsia), cuyo funcionamiento depende de la distancia a la que se detecte el objeto y viene dado por una función preestablecida. Adicionalmente, en la esquina superior derecha se muestra la señal que indica que el filtro esta encendido, que en caso de así será de color verde.
 
-Según pruebas realizadas en el laboratorio durante la ejecución de este proyecto, el sensor que registró un mejor comportamiento fue el sonar, el mismo era lineal y, gracias a que lo que varía es el ancho del pulso y no el voltaje del pulso, es posible detectar de manera precisa lo que está midiendo sin que se vea afectado por el ruido del circuito. En relación al lidar, este sensor cuenta con una curva característica que indica que el punto máximo de voltaje debía observarse alrededor de los 10 cm de distancia que esté midiendo, sin embargo, en nuestro caso, este valor fue alcanzado aproximadamente a los 5 cm, lo que hacia que en la zona de medidas menores a 5 cm la información obtenida del sensor no fuese muy exacta, al igual que la obtenida despues de los 60 cm, aproximadamente, puesto que el valor del voltaje era muy bajo. 
+Según pruebas realizadas en el laboratorio durante la ejecución de este proyecto, el sensor que registró un mejor comportamiento fue el sonar, el mismo era lineal y, gracias a que lo que varía es el ancho del pulso y no el voltaje del pulso, es posible detectar de manera precisa lo que está midiendo sin que se vea afectado por el ruido del circuito. En relación al Lidar, este sensor cuenta con una curva característica que indica que el punto máximo de voltaje debía observarse alrededor de los 10 cm de distancia que esté midiendo, sin embargo, en nuestro caso, este valor fue alcanzado aproximadamente a los 5 cm, lo que hacía que en la zona de medidas menores a 5 cm la información obtenida del sensor no fuese muy exacta, al igual que la obtenida después de los 60 cm, aproximadamente, puesto que el valor del voltaje era muy bajo. 
 
 Debido a lo anterior, la función correspondiente al Solindar toma en cuenta seis condiciones:
 
