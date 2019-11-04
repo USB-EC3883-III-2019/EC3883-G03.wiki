@@ -36,6 +36,10 @@ Demoqe 128:
 
 Sobre el ya hemos indicado sus funcionalidades en los diferentes proyectos anteriores, por lo cual pasaremos a lo referente a su programación.
 
+A continuación, una imagen del circuito de adquisición completo:
+
+![Circuito completo](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/IMG_20191101_130537151.jpg)
+
 # Programación del Demoqe128:
 
 Las salidas del circuito de adquisición, encargado de adquirir la data de los sensores y acondicionarla para su manejo a través del Demoque128, van conectadas a la entrada de nuestro microcontrolador para ser procesadas. La correspondiente al canal analógico, es decir, la del Lidar, luego de ser adquirida, pasa a través del conversor analógico digital para luego ser enviada a través del puerto serial mediante un protocolo de comunicación a la computadora, para luego ser procesada a través de la aplicación SOLINDAR realizada con Processing. 
@@ -75,6 +79,8 @@ Tras la recepción de datos, se realizan una serie de operaciones lógicas: shif
 La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Solindar. Adicionalmente, se va a almacenar en un archivo de texto que va a guardar la posición del motor de paso y las coordenadas de los puntos donde ambos sensores detecten objetos.
 
 A continuación, una foto de la interfaz:
+
+![Interfaz Solindar](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/Capture.JPG)
 
 En lo que respecta al funcionamiento de la interfaz, esta actualiza los puntos en la pantalla tras el barrido de la franja del Solindar, dicho barrido se va a hacer en función del movimiento del motor, es decir, la franja que hace el barrido se mueve a la velocidad y dirección que tenga el motor, de derecha a izquierda o viceversa.
 
