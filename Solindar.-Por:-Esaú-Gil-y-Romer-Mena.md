@@ -2,9 +2,9 @@
 
 # Circuito de adquisición:
 
-Nuestro Sonar/Lidar tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar y Lidar, se tomaron en cuenta sus características de funcionamiento. Por un lado, en el caso del sonar, Ultrasonido DEVANTECH SRF05, por ser un sensor digital, solo debimos colocar un circuito de protección en la entrada del Demoque128 para reducir el valor del voltaje de salida del sensor de 5 voltios a menos de 3, alcanzando un valor máximo de 2,8 V. Este circuito era un divisor de voltaje conformado por una resistencia de 22 KΩ y una de 15 KΩ. Luego, de la salida del divisor de voltaje, se conectó a la entrada del pin correspondiente a PTA6 (revisar en el código). 
+Nuestro Sonar/Lidar tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar y Lidar, se tomaron en cuenta sus características de funcionamiento. Por un lado, en el caso del sonar, Ultrasonido DEVANTECH SRF05, por ser un sensor digital, solo debimos colocar un circuito de protección en la entrada del Demoque128 para reducir el valor del voltaje de salida del sensor de 5 voltios a menos de 3, alcanzando un valor máximo de 2,8 V. Este circuito era un divisor de voltaje conformado por una resistencia de 22 KΩ y una de 15 KΩ. Luego, de la salida del divisor de voltaje, se conectó a la entrada del pin correspondiente a PTA1. 
 
-Para el Lidar, Infrarrojo SHARP GP2Y0A21YK, por ser un sensor analógico, debimos emplear un LM324, por el cual entraba la señal de salida del Infrarojo, por una de las entradas positivas y cuya salida iba a un divisor de voltaje, también conformado por una resistencia de 22 KΩ y una de 15 KΩ, que permitió obtener un voltaje máximo de salida de 1,81V, para luego ir a la conexión del puerto de entrada (colocar nombre del puerto) del Demoqe128.
+Para el Lidar, Infrarrojo SHARP GP2Y0A21YK, por ser un sensor analógico, debimos emplear un LM324, por el cual entraba la señal de salida del Infrarojo, por una de las entradas positivas y cuya salida iba a un divisor de voltaje, también conformado por una resistencia de 22 KΩ y una de 15 KΩ, que permitió obtener un voltaje máximo de salida de 1,81V, para luego ir a la conexión del puerto de entrada PTA2 del Demoqe128.
 
 Ambos sensores funcionan con un voltaje de alimentación (VCC) de 5V, por lo cual debimos implementar una fuente de alimentación de 5V, que fue similar a la que empleamos en el primer proyecto del laboratorio de proyectos 2 y del que puede obtener los detalles en el siguiente [enlace](https://github.com/EsauGil/Proyecto-1/wiki/Osciloscopio-Digital-Esa%C3%BA-Gil-y-Romer-Mena#circuito-regulador-a-5v).
 
@@ -22,7 +22,7 @@ A continuación, una imagen del circuito de adquisición completo:
 
 [SRF05 - Ultra-Sonic Ranger by Devantech](https://github.com/EsauGil/Proyecto-2/wiki/Acompa%C3%B1ante-m%C3%A9dico---01.-Por-Esa%C3%BA-Gil-y-Romer-Mena.#srf05---ultra-sonic-ranger-by-devantech)
 
-Es importante mencionar que nuestro ultrasonido necesita una señal de trigger para poder funcionar, en esta oportunidad, dicha señal fue enviada desde el Demoqe128 a través del puerto (decir el puerto) siendo esta una señal cuadrada.
+Es importante mencionar que nuestro ultrasonido necesita una señal de Trigger para poder funcionar, en esta oportunidad, dicha señal fue enviada desde el Demoqe128 a través del puerto PTA6 siendo esta una señal cuadrada.
 
 Motor de paso:
 
@@ -31,7 +31,8 @@ Analógicos:
 
 Infrarrojo SHARP GP2Y0A21YK:
 
-Este sensor analógico funciona con una alimentación Vcc de 5V, y su señal de salida va al circuito de acondicionamiento, para luego pasar a la entrada del Demoqe128 a través del puerto (indicar el puerto).
+Este sensor analógico funciona con una alimentación Vcc de 5V, y su señal de salida va al circuito de acondicionamiento, para luego pasar a la entrada del Demoqe128 a través del puerto PTA2.
+
 Demoqe 128:
 
 Sobre el ya hemos indicado sus funcionalidades en los diferentes proyectos anteriores, por lo cual pasaremos a lo referente a su programación.
@@ -47,7 +48,7 @@ Las salidas del circuito de adquisición, encargado de adquirir la data de los s
 ![Demoqe128](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/IMG_20191101_130556567.jpg)
 
 
-Para el caso del sensor digital, el ultrasonido, la señal que arroja consiste en un pulso cuyo ancho va a variar según la distancia que esté midiendo. En esta ocasión, se tomó el valor de dicha señal tras pasar por el divisor de voltaje. Para poder adquirir el valor del ancho del pulso se implementó en el Demoqe128 la función Capture, ésta permite obtener directamente el valor del ancho del pulso, adicionalmente, en el archivo.h Revisar genera un número por el cual se va a multiplicar el valor que arroja la función capture y el resultado será el que dividiremos entre 58, lo que permitirá obtener el valor en cm de la distancia medida a través del ultrasonido. Importante recordar que la señal de Trigger del ultrasonido también fue enviada desde el Demoqe128.
+Para el caso del sensor digital, el ultrasonido, la señal que arroja consiste en un pulso cuyo ancho va a variar según la distancia que esté midiendo. En esta ocasión, se tomó el valor de dicha señal tras pasar por el divisor de voltaje. Para poder adquirir el valor del ancho del pulso se implementó en el Demoqe128 la función Capture, ésta permite obtener directamente el valor del ancho del pulso, adicionalmente, esta función genera un número por el cual se va a multiplicar el valor que arroje la función capture y el resultado será el que dividiremos entre 58 en la aplicación de Processing, lo que permitirá obtener el valor en cm de la distancia medida a través del ultrasonido. Importante recordar que la señal de Trigger del ultrasonido también fue enviada desde el Demoqe128.
 
 Para el funcionamiento del motor se enviaron un conjunto de valores en binarios cuya función era la de encender y apagar las bobinas del motor de paso e indicarle hacia qué lado debía girar.
 
