@@ -2,7 +2,7 @@
 
 # Circuito de adquisición:
 
-Nuestro Sonar/Lidar tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar y Lidar, se tomaron en cuenta sus características de funcionamiento. Por un lado, en el caso del sonar, Ultrasonido DEVANTECH SRF05, por ser un sensor digital, solo debimos colocar un circuito de protección en la entrada del Demoque128 para reducir el valor del voltaje de salida del sensor de 5 voltios a menos de 3, alcanzando un valor máximo de 2,8 V. Este circuito era un divisor de voltaje conformado por una resistencia de 22 KΩ y una de 15 KΩ. Luego, de la salida del divisor de voltaje, se conectó a la entrada del pin correspondiente a PTA1. 
+Nuestro Sonar/Lidar tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar y Lidar, se tomaron en cuenta sus características de funcionamiento. Por un lado, en el caso del sonar, Ultrasonido DEVANTECH SRF05, por ser un sensor digital, solo debimos colocar un circuito de protección en la entrada del Demoque128 para reducir el valor del voltaje de salida del sensor de 5 voltios a menos de 3, alcanzando un valor máximo de 2,8 V. Este circuito era un divisor de voltaje conformado por una resistencia de 22 KΩ y una de 15 KΩ. Luego, de la salida del divisor de voltaje, se conectó a la entrada del pin correspondiente a PTA0. 
 
 Para el Lidar, Infrarrojo SHARP GP2Y0A21YK, por ser un sensor analógico, debimos emplear un LM324, por el cual entraba la señal de salida del Infrarojo, por una de las entradas positivas y cuya salida iba a un divisor de voltaje, también conformado por una resistencia de 22 KΩ y una de 15 KΩ, que permitió obtener un voltaje máximo de salida de 1,81V, para luego ir a la conexión del puerto de entrada PTA2 del Demoqe128.
 
@@ -52,6 +52,8 @@ Para el caso del sensor digital, el ultrasonido, la señal que arroja consiste e
 
 Para el funcionamiento del motor se enviaron un conjunto de valores en binarios cuya función era la de encender y apagar las bobinas del motor de paso e indicarle hacia qué lado debía girar.
 
+Uno de los requerimientos del proyecto era el de contar con un filtro que nos permitiera observar unas mediciones con mejores características. Para ello, se implementó un botón en el Demoqe128, PTA3, el cual activa una bandera que coloca en 1 para que se tomen dos mediciones de las señales recibidas y luego estas se promedien. Al activar este botón se encenderá un indicador en la interfaz. Por otro lado, la velocidad con la que hace el barrido el Lidar disminuirá a la mitad puesto que se está tomando más tiempo para capturar las muestras que va a promediar.
+
 A continuación, los códigos empleados para programar nuestro DEMOQE128:
 
 [Events.c](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/firmware/ecxxxx.X/Events.c)
@@ -61,15 +63,18 @@ A continuación, los códigos empleados para programar nuestro DEMOQE128:
 [main.c](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/firmware/ecxxxx.X/main.c)
 
 ## Protocolo de comunicación:
-(Colocar imagen del entramado)
+
+![Entramado nuevo](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/Entramado%20nuevo.JPG)
 
 Entramado 100 us – 28 ms 36 ms:
 
 El protocolo de comunicación empleado consta de 4 bytes de data, el cual está dividido de la siguiente manera:
 
-•	Posición: 6 bits (64 posiciones disponibles) - Azul
-•	Sonar: 9 bits (18000 us/58us/cm =310 cm) – (Verde)
-•	Lidar: Rojo: 12 bits (max resolución ADC) – (Rojo)
+* Posición: 7 bits (270 grados posiciones disponibles) - Azul
+* Sonar: 8 bits (18000 us/58us/cm =310 cm) – (Verde)
+* Lidar: Rojo: 12 bits (max resolución ADC) – (Rojo)
+* Filtro: Canal digital (Marrón)
+
 
 Esta configuración nos permite emplear la máxima resolución del ADC.
 
