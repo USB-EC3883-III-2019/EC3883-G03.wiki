@@ -100,13 +100,13 @@ Según pruebas realizadas en el laboratorio durante la ejecución de este proyec
 
 Debido a lo anterior, la función correspondiente al solindar toma en cuenta cuatro condiciones:
 
-Si estamos en un rango de 0 a 10 cm, la medida obtenida que se toma como referencia va a ser la del Sonar, con esto eliminamos el posible error que pueda arrojar el lidar.
+* Si estamos en un rango de 0 a 10 cm, la medida obtenida que se toma como referencia va a ser la del Sonar, con esto eliminamos el posible error que pueda arrojar el lidar.
 
-Si la distancia es mayor a 10 cm y menor a 80 cm, que es la distancia máxima que puede medir el Lidar, entonces la medición del Solindar va a ser el promedio de la obtenida de ambos sensores, tanto el sonar como el Lidar.
+* Si la distancia es mayor a 10 cm y menor a 80 cm, que es la distancia máxima que puede medir el Lidar, entonces la medición del Solindar va a ser el promedio de la obtenida de ambos sensores, tanto el sonar como el Lidar.
 
-Si la distancia es mayor a 80 cm, entonces no se muestra nada en el Solindar, puesto que está fuera del rango que queremos manejar.
+* Si la distancia es mayor a 80 cm, entonces no se muestra nada en el Solindar, puesto que está fuera del rango que queremos manejar.
 
-Si no está en ninguna de las anteriores, entonces la medida a tomar en cuenta por el Solindar será la del Sonar, con esto lo que garantizamos es que en toda condición que se requiera que el Solindar muestre alguna data que esté dentro de nuestros parámetros de diseño, se muestre una información en pantalla.
+* Si no está en ninguna de las anteriores, entonces la medida a tomar en cuenta por el Solindar será la del Sonar, con esto lo que garantizamos es que en toda condición que se requiera que el Solindar muestre alguna data que esté dentro de nuestros parámetros de diseño, se muestre una información en pantalla.
 
 
 
