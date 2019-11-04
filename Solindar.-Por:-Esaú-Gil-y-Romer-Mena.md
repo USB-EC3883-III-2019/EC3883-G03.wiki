@@ -53,6 +53,11 @@ Para el funcionamiento del motor se enviaron un conjunto de valores en binarios 
 
 A continuación, los códigos empleados para programar nuestro DEMOQE128:
 
+[Events.c](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/firmware/ecxxxx.X/Events.c)
+
+[Events.h](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/firmware/ecxxxx.X/Events.h)
+
+[main.c](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/firmware/ecxxxx.X/main.c)
 
 ## Protocolo de comunicación:
 (Colocar imagen del entramado)
