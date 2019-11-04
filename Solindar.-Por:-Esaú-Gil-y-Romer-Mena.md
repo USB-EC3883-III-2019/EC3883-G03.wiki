@@ -103,14 +103,13 @@ Por otro lado, en la pantalla del Solindar se muestran 3 puntos, uno correspondi
 
 Según pruebas realizadas en el laboratorio durante la ejecución de este proyecto, el sensor que registró un mejor comportamiento fue el sonar, el mismo era lineal y, gracias a que lo que varía es el ancho del pulso y no el voltaje del pulso, es posible detectar de manera precisa lo que está midiendo sin que se vea afectado por el ruido del circuito. En relación al lidar, este sensor cuenta con una curva característica que indica que el punto máximo de voltaje debía observarse alrededor de los 10 cm de distancia que esté midiendo, sin embargo, en nuestro caso, este valor fue alcanzado aproximadamente a los 5 cm, lo que hacia que en la zona de medidas menores a 5 cm la información obtenida del sensor no fuese muy exacta, al igual que la obtenida despues de los 60 cm, aproximadamente, puesto que el valor del voltaje era muy bajo. 
 
-Debido a lo anterior, la función correspondiente al solindar toma en cuenta cuatro condiciones:
+Debido a lo anterior, la función correspondiente al Solindar toma en cuenta seis condiciones:
 
-* Si estamos en un rango de 0 a 10 cm, la medida obtenida que se toma como referencia va a ser la del Sonar, con esto eliminamos el posible error que pueda arrojar el lidar.
-
-* Si la distancia es mayor a 10 cm y menor a 80 cm, que es la distancia máxima que puede medir el Lidar, entonces la medición del Solindar va a ser el promedio de la obtenida de ambos sensores, tanto el sonar como el Lidar.
-
-* Si la distancia es mayor a 80 cm, entonces no se muestra nada en el Solindar, puesto que está fuera del rango que queremos manejar.
-
+* Si la posición medida del Lidar es mayor a 80 cm y la del Sonar es menor a 80 cm, entonces la posición del Solindar será la del sonar.
+* Si la posición del Lidar es menor a 10 cm y la del sonar es menor a 80 cm, entonces la posición del Solindar será la del Sonar.
+* Si la posición del Lidar es menor a 80 cm y la del sonar es mayor a 80 cm, entonces la posición del Solindar será la del Lidar.
+* Si la posición del Lidar es mayor a 80 cm y la del sonar es mayor a 80 cm, entonces la posición del Solindar será el promedio de ambas.
+* Si la diferencia entre las medidas del Sonar y el Lidar es menor a 5 entonces la medida del Solindar será el promedio de ambas.
 * Si no está en ninguna de las anteriores, entonces la medida a tomar en cuenta por el Solindar será la del Sonar, con esto lo que garantizamos es que en toda condición que se requiera que el Solindar muestre alguna data que esté dentro de nuestros parámetros de diseño, se muestre una información en pantalla.
 
 
