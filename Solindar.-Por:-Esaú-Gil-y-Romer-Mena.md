@@ -1,8 +1,91 @@
-Funcionamiento:
-Circuito de adquisición:
+# Funcionamiento:
+
+# Circuito de adquisición:
 
 Nuestro Sonar/Lidar tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar y Lidar, se tomaron en cuenta sus características de funcionamiento. Por un lado, en el caso del sonar, Ultrasonido DEVANTECH SRF05, por ser un sensor digital, solo debimos colocar un circuito de protección en la entrada del Demoque128 para reducir el valor del voltaje de salida del sensor de 5 voltios a menos de 3, alcanzando un valor máximo de 2,8 V. Este circuito era un divisor de voltaje conformado por una resistencia de 22 KΩ y una de 15 KΩ. Luego, de la salida del divisor de voltaje, se conectó a la entrada del pin correspondiente a PTA6 (revisar en el código). 
 
 Para el Lidar, Infrarrojo SHARP GP2Y0A21YK, por ser un sensor analógico, debimos emplear un LM324, por el cual entraba la señal de salida del Infrarojo, por una de las entradas positivas y cuya salida iba a un divisor de voltaje, también conformado por una resistencia de 22 KΩ y una de 15 KΩ, que permitió obtener un voltaje máximo de salida de 1,81V, para luego ir a la conexión del puerto de entrada (colocar nombre del puerto) del Demoqe128.
 
 Ambos sensores funcionan con un voltaje de alimentación (VCC) de 5V, por lo cual debimos implementar una fuente de alimentación de 5V, que fue similar a la que empleamos en el primer proyecto del laboratorio de proyectos 2 y del que puede obtener los detalles en el siguiente [enlace](https://github.com/EsauGil/Proyecto-1/wiki/Osciloscopio-Digital-Esa%C3%BA-Gil-y-Romer-Mena#circuito-regulador-a-5v) . 
+
+# Recursos empleados:
+
+## Sensores:
+
+### Digitales:
+
+[SRF05 - Ultra-Sonic Ranger by Devantech](https://github.com/EsauGil/Proyecto-2/wiki/Acompa%C3%B1ante-m%C3%A9dico---01.-Por-Esa%C3%BA-Gil-y-Romer-Mena.#srf05---ultra-sonic-ranger-by-devantech)
+
+Es importante mencionar que nuestro ultrasonido necesita una señal de trigger para poder funcionar, en esta oportunidad, dicha señal fue enviada desde el Demoqe128 a través del puerto (decir el puerto) siendo esta una señal cuadrada.
+
+Motor de paso:
+
+Este motor de paso funciona con un Vcc de 5V, adicionalmente, recibe 4 señales digitales envidadas desde el Demoqe128 a través de los puertos PTD4, PTD5, PTD6, PTD7, que tienen como función indicar los movimientos que debe realizar, si tiene que girar a la derecha o a la izquierda y también, si será el movimiento de 1 paso en 1 paso o de medio paso. 
+Analógicos:
+
+Infrarrojo SHARP GP2Y0A21YK:
+
+Este sensor analógico funciona con una alimentación Vcc de 5V, y su señal de salida va al circuito de acondicionamiento, para luego pasar a la entrada del Demoqe128 a través del puerto (indicar el puerto).
+Demoqe 128:
+
+Sobre el ya hemos indicado sus funcionalidades en los diferentes proyectos anteriores, por lo cual pasaremos a lo referente a su programación.
+
+# Programación del Demoqe128:
+
+Las salidas del circuito de adquisición, encargado de adquirir la data de los sensores y acondicionarla para su manejo a través del Demoque128, van conectadas a la entrada de nuestro microcontrolador para ser procesadas. La correspondiente al canal analógico, es decir, la del Lidar, luego de ser adquirida, pasa a través del conversor analógico digital para luego ser enviada a través del puerto serial mediante un protocolo de comunicación a la computadora, para luego ser procesada a través de la aplicación SOLINDAR realizada con Processing. 
+
+Para el caso del sensor digital, el ultrasonido, la señal que arroja consiste en un pulso cuyo ancho va a variar según la distancia que esté midiendo. En esta ocasión, se tomó el valor de dicha señal tras pasar por el divisor de voltaje. Para poder adquirir el valor del ancho del pulso se implementó en el Demoqe128 la función Capture, ésta permite obtener directamente el valor del ancho del pulso, adicionalmente, en el archivo.h Revisar genera un número por el cual se va a multiplicar el valor que arroja la función capture y el resultado será el que dividiremos entre 58, lo que permitirá obtener el valor en cm de la distancia medida a través del ultrasonido. Importante recordar que la señal de Trigger del ultrasonido también fue enviada desde el Demoqe128.
+
+Para el funcionamiento del motor se enviaron un conjunto de valores en binarios cuya función era la de encender y apagar las bobinas del motor de paso e indicarle hacia qué lado debía girar.
+
+A continuación, los códigos empleados para programar nuestro DEMOQE128:
+
+## Protocolo de comunicación:
+(Colocar imagen del entramado)
+
+Entramado 100 us – 28 ms 36 ms:
+
+El protocolo de comunicación empleado consta de 4 bytes de data, el cual está dividido de la siguiente manera:
+
+•	Posición: 6 bits (64 posiciones disponibles) - Azul
+•	Sonar: 9 bits (18000 us/58us/cm =310 cm) – (Verde)
+•	Lidar: Rojo: 12 bits (max resolución ADC) – (Rojo)
+
+Esta configuración nos permite emplear la máxima resolución del ADC.
+
+
+# Descripción:
+
+# Interfaz gráfica: Aplicación hecha con Processing.
+
+Una vez hemos enviado la información de nuestros sensores y del motor desde el DEMOQE128, esta es recibida a través del puerto serial de la computadora.
+
+Nuestra aplicación, realizada con Processing, recibe la información enviada a través del puerto serial desde el DEMOQE128, el cual envía un byte a la vez, y para ello verifica que efectivamente el paquete que se vaya a mandar, se haya enviado y que quede el puerto serial libre para poder hacer el próximo envío de paquetes.
+
+Una vez comienza a recibir datos la aplicación, a través del puerto serial, verifica que el primer bit del byte recibido sea un cero, cuando esa condición se cumple, se comienza a recibir la trama de datos y se colocan en orden los 4 bytes recibidos, siendo el primer bit de cabecera 0, para comenzar a armar la trama y luego los próximos 3 primeros bits de los tres bytes restantes son 1 para poder diferenciarlos de la cabeza de la trama.
+
+Tras la recepción de datos, se realizan una serie de operaciones lógicas: shifts (<< o >>), and (&) y or (|) y de operaciones matemáticas de multiplicación o división por una constante para escalar de manera correcta la data adquirida, que permiten separar y agrupar el conjunto de datos correspondientes a cada elemento, bien sean los sensores o el motor de paso, lo que se corresponde con el desentramado.
+
+La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Solindar. Adicionalmente, se va a almacenar en un archivo de texto que va a guardar la posición del motor de paso y las coordenadas de los puntos donde ambos sensores detecten objetos.
+
+A continuación, una foto de la interfaz:
+
+En lo que respecta al funcionamiento de la interfaz, esta actualiza los puntos en la pantalla tras el barrido de la franja del Solindar, dicho barrido se va a hacer en función del movimiento del motor, es decir, la franja que hace el barrido se mueve a la velocidad y dirección que tenga el motor, de derecha a izquierda o viceversa.
+
+Por otro lado, en la pantalla del Solindar se muestran 3 puntos, uno correspondiente al sonar (indicar el color), otro al lidar (indicar color), y el último, correspondiente al Solindar (indicar color), cuyo funcionamiento depende de la distancia a la que se detecte el objeto y viene dado por una función preestablecida.
+
+Según pruebas realizadas en el laboratorio durante la ejecución de este proyecto, el sensor que registró un mejor comportamiento fue el sonar, el mismo era lineal y, gracias a que lo que varía es el ancho del pulso y no el voltaje del pulso, es posible detectar de manera precisa lo que está midiendo sin que se vea afectado por el ruido del circuito. En relación al lidar, este sensor cuenta con una curva característica que indica que el punto máximo de voltaje debía observarse alrededor de los 10 cm de distancia que esté midiendo, sin embargo, en nuestro caso, este valor fue alcanzado aproximadamente a los 5 cm, lo que hacia que en la zona de medidas menores a 5 cm la información obtenida del sensor no fuese muy exacta, al igual que la obtenida despues de los 60 cm, aproximadamente, puesto que el valor del voltaje era muy bajo. 
+
+Debido a lo anterior, la función correspondiente al solindar toma en cuenta cuatro condiciones:
+
+Si estamos en un rango de 0 a 10 cm, la medida obtenida que se toma como referencia va a ser la del Sonar, con esto eliminamos el posible error que pueda arrojar el lidar.
+
+Si la distancia es mayor a 10 cm y menor a 80 cm, que es la distancia máxima que puede medir el Lidar, entonces la medición del Solindar va a ser el promedio de la obtenida de ambos sensores, tanto el sonar como el Lidar.
+
+Si la distancia es mayor a 80 cm, entonces no se muestra nada en el Solindar, puesto que está fuera del rango que queremos manejar.
+
+Si no está en ninguna de las anteriores, entonces la medida a tomar en cuenta por el Solindar será la del Sonar, con esto lo que garantizamos es que en toda condición que se requiera que el Solindar muestre alguna data que esté dentro de nuestros parámetros de diseño, se muestre una información en pantalla.
+
+
+
+ 
