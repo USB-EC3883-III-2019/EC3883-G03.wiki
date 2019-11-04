@@ -36,7 +36,7 @@ Demoqe 128:
 
 Sobre el ya hemos indicado sus funcionalidades en los diferentes proyectos anteriores, por lo cual pasaremos a lo referente a su programación.
 
-A continuación, una imagen del circuito de adquisición completo:
+A continuación, una imagen del circuito completo:
 
 ![Circuito completo](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/IMG_20191101_130537151.jpg)
 
@@ -52,6 +52,7 @@ Para el caso del sensor digital, el ultrasonido, la señal que arroja consiste e
 Para el funcionamiento del motor se enviaron un conjunto de valores en binarios cuya función era la de encender y apagar las bobinas del motor de paso e indicarle hacia qué lado debía girar.
 
 A continuación, los códigos empleados para programar nuestro DEMOQE128:
+
 
 ## Protocolo de comunicación:
 (Colocar imagen del entramado)
