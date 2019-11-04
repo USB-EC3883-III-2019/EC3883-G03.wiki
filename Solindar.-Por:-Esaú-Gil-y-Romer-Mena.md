@@ -43,8 +43,6 @@ Este sensor analógico funciona con una alimentación Vcc de 5V, y su señal de 
 
 Sobre el ya hemos indicado sus funcionalidades en los diferentes proyectos anteriores, por lo cual pasaremos a lo referente a su programación.
 
-![Demoqe128](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Proyecto%201/Im%C3%A1genes/IMG_20191101_130556567.jpg)
-
 A continuación, una imagen del circuito completo:
 
 ![Circuito completo](https://raw.githubusercontent.com/USB-EC3883-III-2019/EC3883-G03/master/docs/Proyecto%201/Im%C3%A1genes/IMG_20191101_130537151.jpg)
