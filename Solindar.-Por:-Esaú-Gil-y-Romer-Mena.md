@@ -122,4 +122,6 @@ En el siguiente enlace, pueden encontrar el código correspondiente a la aplicac
 
 [P3_1.pde](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/software/P3_1.pde)
 
- 
+ Finalmente, en el siguiente enlace encontraran un vídeo que muestra el funcionamiento del Solindar:
+
+[Prueba Solindar](https://www.youtube.com/watch?v=4ZauOH4Tw8g)
