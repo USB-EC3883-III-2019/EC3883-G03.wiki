@@ -1,0 +1,8 @@
+Funcionamiento:
+Circuito de adquisición:
+
+Nuestro Sonar/Lidar tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar y Lidar, se tomaron en cuenta sus características de funcionamiento. Por un lado, en el caso del sonar, Ultrasonido DEVANTECH SRF05, por ser un sensor digital, solo debimos colocar un circuito de protección en la entrada del Demoque128 para reducir el valor del voltaje de salida del sensor de 5 voltios a menos de 3, alcanzando un valor máximo de 2,8 V. Este circuito era un divisor de voltaje conformado por una resistencia de 22 KΩ y una de 15 KΩ. Luego, de la salida del divisor de voltaje, se conectó a la entrada del pin correspondiente a PTA6 (revisar en el código). 
+
+Para el Lidar, Infrarrojo SHARP GP2Y0A21YK, por ser un sensor analógico, debimos emplear un LM324, por el cual entraba la señal de salida del Infrarojo, por una de las entradas positivas y cuya salida iba a un divisor de voltaje, también conformado por una resistencia de 22 KΩ y una de 15 KΩ, que permitió obtener un voltaje máximo de salida de 1,81V, para luego ir a la conexión del puerto de entrada (colocar nombre del puerto) del Demoqe128.
+
+Ambos sensores funcionan con un voltaje de alimentación (VCC) de 5V, por lo cual debimos implementar una fuente de alimentación de 5V, que fue similar a la que empleamos en el primer proyecto del laboratorio de proyectos 2 y del que puede obtener los detalles en el siguiente enlace 
