@@ -76,7 +76,7 @@ Entramado 100 us – 28 ms 36 ms:
 
 El protocolo de comunicación empleado consta de 4 bytes de data, el cual está dividido de la siguiente manera:
 
-* Posición: 7 bits (270 grados posiciones disponibles) - Azul
+* Posición: 7 bits (270 grados, 72 posiciones disponibles) - Azul
 * Sonar: 8 bits (18000 us/58us/cm =310 cm) – (Verde)
 * Lidar: Rojo: 12 bits (max resolución ADC) – (Rojo)
 * Filtro: Canal digital (Marrón)
