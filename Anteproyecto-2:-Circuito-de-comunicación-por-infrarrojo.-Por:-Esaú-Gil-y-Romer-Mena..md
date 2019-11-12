@@ -1,6 +1,3 @@
-Por: Esaú Gil.
-     Romer Mena.
-
 # Introducción:
 
 Con el desarrollo de este sistema de comunicación por infrarrojo, se busca que sea posible enviar información a través de una torre configurada como maestro a otras configuradas como esclavos, por lo tanto, será nuestra misión desarrollar la interfaz grafica y el firmware necesario para poder cumplir con el objetivo de enviar y recibir data, en un formato especifico, a traves de dichos sensores.
