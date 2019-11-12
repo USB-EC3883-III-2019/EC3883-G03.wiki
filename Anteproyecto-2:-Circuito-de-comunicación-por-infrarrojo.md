@@ -19,6 +19,54 @@ En este caso, se agrega uno nuevo para detectar la información enviada a travé
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Anteproyecto%202/Imagenes/TSOP11%20caracteristicas.JPG)
 
+Características del proyecto:
+
+Elaboración de una "torre" que sea capaz de comunicarse a través de un sensor infrarrojo. La misma estará conformada por:
+
+* Sensor ultrasónico de distancia. 
+* Sensor infrarrojo de distancia. 
+* Motor de pasos. 
+* Microcontrolador. 
+* Comunicación via puerto serial con la computadora para la interfaz gráfica.
+* Sensor receptor de infrarrojo.
+
+Requerimientos técnicos:
+
+Requerimientos Técnicos (Circuito de comunicación por infrarrojo):
+
+* El proyecto consistirá en la fabricación de un Circuito de comunicación por infrarrojo.
+* Rango determinados por el sensor infrarrojo.
+* Resolución angular (dependerá de un acuerdo del grupo de trabajo).
+* Frecuencia de actualización más rápida permitida por el hardware.
+* Protocolo de comunicaciones: Entre todos los grupos deben acordar un protocolo común para la transmisión de datos desde el microcontrolador a la PC. 
+* Interfaz de usuario donde se pueda seleccionar el modo de trabajo: 
+
+* * Maestro: El usuario podrá introducir el mensaje a enviar, que puede ser de 0 a 255, y la ruta que seguirá dicho mensaje a través de las diferentes torres que conformen el sistema de comunicación cerrado.
+
+* * Esclavo: La torre solo se encargará de recibir el mensaje y transmitirlo a la torre correspondiente, sirviendo como puente, o a la torre emisora, si es la torre destinataria del mensaje, para que compruebe si se envió el mensaje correcto.
+
+Etapas del proyecto:
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Anteproyecto%202/Imagenes/Diagrama%20de%20Bloques%20Torre%20de%20comunicaci%C3%B3n%20por%20infrarrojo.jpg)
+
+Diagrama 1. Diagrama de bloques del proyecto
+
+* Filtro pasa bajo de primer orden: Este filtro tiene la función de rechazar las señales de alta frecuencia. En esta etapa buscamos que evite que pase todo el contenido de la señal que esté por encima de la frecuencia de corte, en el caso de nuestro circuito, la frecuencia de corte (fc) es de 10Hz.
+
+* Protección: El objetivo del circuito de protección es el de proteger al microprocesador, haciendo que a la entrada a este la señal no sobrepase el límite máximo que puede tener como voltaje de entrada (3V).
+
+* Muestreo: En esta etapa se toma el valor de la señal proveniente de la parte de acondicionamiento y es almacenada en una posición de memoria del DEMOQE128 para posteriormente pasarla al conversor analógico – digital.
+
+* Demoqe128: En el se procesaran las señales digitales y analógicas recibidas por los sensores, y también las enviadas desde la computadora. Adicionalmente, será el encargado de dirigir el movimiento del motor de paso.
+
+* Computadora: En ella se programará la interfaz gráfica, con Processing y realizará las distintas operaciones para enviar y recibir la información a través del puerto serial desde el demoqe128.
+
+* Interfaz gráfica: En ella, a través de una aplicación de escritorio, el usuario seleccionará el modo de funcionamiento 
+* de la torre y, según sea el caso, podrá introducir el mensaje a envíar a través del sistema de comunicación infrarrojo.
+
+Entramado:
+
+El entramado que utilizaremos en esta ocasión para enviar y recibir información a través del puerto serial entre la computadora y el Demoqe128 será el siguiente:
 
 
 
