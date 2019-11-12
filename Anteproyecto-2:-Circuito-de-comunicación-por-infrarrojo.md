@@ -13,7 +13,14 @@ El objetivo general de este segundo proyecto es construir un sistema de comunica
 
 Descripción del proyecto: Sistema de comunicación por infrarrojo:
 
-Los sensores que vamos a emplear en este nuevo proyecto serán los mismos del Solindar, agregandole un receptor de infrarrojo. En el [enlace](https://github.com/USB-EC3883-III-2019/EC3883-G03/wiki/Anteproyecto-1.-SOLINDAR-(SONAR-LIDAR)#-sensores) pueden consultar los que se emplearon en el Solindar.
+Algunos de los sensores que vamos a emplear en este nuevo proyecto serán los mismos del Solindar, agregandole un receptor de infrarrojo. En el [enlace](https://github.com/USB-EC3883-III-2019/EC3883-G03/wiki/Anteproyecto-1.-SOLINDAR-(SONAR-LIDAR)#-sensores) pueden consultar los que se emplearon en el Solindar.
+
+En este caso, se agrega uno nuevo para detectar la información enviada a través del infrarrojo, el mismo es el TSOP11. Abajo, sus principales características, y para mayor información su [datasheet](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Datasheet/datasheet%20TSOP11.pdf).
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Anteproyecto%202/Imagenes/TSOP11%20caracteristicas.JPG)
+
+
+
 
 
 
