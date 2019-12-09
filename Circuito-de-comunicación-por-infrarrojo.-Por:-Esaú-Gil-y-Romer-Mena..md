@@ -10,6 +10,8 @@ En cuanto al circuito emisor, a través del cual se va a enviar el mensaje, est�
 
 A continuación, una imagen del circuito de adquisición completo:
 
+![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Proyecto%202/Imagenes/Montaje_2do_proyecto_G3.jpg)
+
 ## Recursos empleados:
 
 En el siguiente [enlace](https://github.com/USB-EC3883-III-2019/EC3883-G03/wiki/Solindar.-Por:-Esa%C3%BA-Gil-y-Romer-Mena#sensores) pueden conocer sobre los sensores empleados en la primera parte del curso para la elaboración del Solindar y que estuvieron también relacionados con este proyecto.
@@ -21,9 +23,6 @@ Con relación al TSOP11, en la siguiente imagen pueden ver sus principales carac
 ## Demoqe128:
 
 Sobre el ya hemos indicado sus funcionalidades en los diferentes proyectos anteriores, por lo cual pasaremos a lo referente a su programación.
-
-A continuación, una imagen del circuito completo:
-
 
 ## Programación del Demoqe128:
 
@@ -39,7 +38,7 @@ En el modo esclavo, el código del demoqe128 toma el mensaje recibido, le elimin
 
 El PWM tambien es manejado por el Demoq128, el cual es la portadora del mensaje, su configuración es la siguiente:
 
-Imagen programación PWM
+![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Proyecto%202/Imagenes/configuracion_PMW.JPG)
 
 A continuación, los códigos empleados para programar nuestro DEMOQE128:
 
@@ -67,11 +66,9 @@ Tras la recepción de datos, se realizan una serie de operaciones lógicas: shif
 
 La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Circuito de comunicación por infrarrojo.
 
-A continuación, una foto de la interfaz:
+A continuación, una captura de la interfaz:
 
-
-
-Foto interfaz
+![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Proyecto%202/Imagenes/Capture_interfaz.JPG)
 
 En lo que respecta al funcionamiento de la interfaz, Maneja el envío y recepción del mensaje, siendo capaz de recibir a través del teclado los datos solicitados, o en su defecto, desde el sensor receptor de infrarrojo, si está en modo esclavo.
 
@@ -80,3 +77,7 @@ Por otro lado, en la pantalla de nuestra aplicación encontraremos los mensajes 
 En el siguiente enlace, pueden encontrar el código correspondiente a la aplicación desarrollada en Processig:
 
 [LP_3_P2.pde](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/software/LP_3_P2.pde)
+
+La próxima imagen muestra las señales de envio y recepción del mensaje enviado a través del sistema de comunicación infrarrojo:
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Proyecto%202/Imagenes/Prueba_osciloscopio_2do_proyecto_G3.jpg)
