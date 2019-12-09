@@ -1,6 +1,6 @@
-Funcionamiento:
+## Funcionamiento:
 
-Circuito de adquisición:
+## Circuito de adquisición:
 
 Nuestro Circuito de comunicación por infrarrojo tiene como primera etapa de funcionamiento un circuito de adquisición, en el cual, para cada uno de los sensores empleados, Sonar, Lidar, Receptor Led y circuito emisor de la señal a través de un led, y motor de paso, se tomaron en cuenta sus características de funcionamiento. 
 
@@ -49,11 +49,11 @@ Events.h
 
 main.c
 
-Entramado:
+## Entramado:
 
 El entramado empleado es el que se explicó en el anteproyecto. Presionando el siguiente [enlace](https://github.com/USB-EC3883-III-2019/EC3883-G03/wiki/Anteproyecto-2:-Circuito-de-comunicaci%C3%B3n-por-infrarrojo.-Por:-Esa%C3%BA-Gil-y-Romer-Mena.#entramado) encontrará la información referente al mismo.
 
-Descripción:
+## Descripción:
 
 Interfaz gráfica: Aplicación hecha con Processing.
 
@@ -65,7 +65,7 @@ Una vez comienza a recibir datos la aplicación, a través del puerto serial, ve
 
 Tras la recepción de datos, se realizan una serie de operaciones lógicas: shifts (<< o >>), and (&) y or (|) y de operaciones matemáticas de multiplicación o división por una constante para escalar de manera correcta la data adquirida, que permiten separar y agrupar el conjunto de datos correspondientes a cada elemento, bien sean los sensores, el mensaje a enviar o el motor de paso, lo que se corresponde con el desentramado.
 
-La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Circuito de comunicación por infrarroj.
+La información adquirida va a ser operada para poder ser mostrada en la interfaz de nuestro Circuito de comunicación por infrarrojo.
 
 A continuación, una foto de la interfaz:
 
