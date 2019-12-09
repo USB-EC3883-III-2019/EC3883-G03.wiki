@@ -81,3 +81,5 @@ En el siguiente enlace, pueden encontrar el código correspondiente a la aplicac
 La próxima imagen muestra las señales de envio y recepción del mensaje enviado a través del sistema de comunicación infrarrojo:
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G03/blob/master/docs/Proyecto%202/Imagenes/Prueba_osciloscopio_2do_proyecto_G3.jpg)
+
+Finalmente, tras realizar diversas pruebas empleando el Sonar y el Lidar para la ubicación del infrarrojo para hacer el envío de información, decidimos no incorporar ambos sensores en la "torre",  debido al ruido que generaban tanto en las señales de envío, como en las de recepción de los mensajes.
